@@ -368,23 +368,33 @@ body.draft .tbd{background:rgba(255,196,0,.3);box-shadow:0 0 0 2px rgba(255,196,
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
-</head>
-<body class="draft">
 
-<!--
-  ================================================================
-  КАК ДОБАВИТЬ ФОТО И ВИДЕО
-  1. Положите файлы в папку media/ (рядом с этим файлом).
-  2. Пропишите их в объекте MEDIA в <script> внизу страницы.
-  В режиме черновика (CONFIG.draft = true) после ваших файлов
-  показываются заглушки-подсказки: какие кадры ещё стоит снять.
-  С CONFIG.draft = false заглушки и жёлтые пометки исчезают.
-
-  ЖЁЛТЫЕ ПОМЕТКИ (класс tbd) — факты, которые нужно проверить
-  или согласовать к публикации.
-  ================================================================
--->
-
+<style>
+.landing-hero .grid2{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);align-items:center}
+.landing-hero h1{font-size:clamp(32px,3.55vw,52px);line-height:1.04;letter-spacing:-.03em}
+.landing-hero .landing-subtitle{font-size:clamp(20px,2.1vw,30px);line-height:1.24;margin:18px 0}
+.landing-hero .ctas{flex-wrap:wrap}
+.landing-hero .grid2>*{min-width:0}
+.landing-copy h2{overflow-wrap:anywhere}
+@media(max-width:760px){.landing-hero .grid2{grid-template-columns:minmax(0,1fr)}.landing-hero .ctas a{max-width:100%;white-space:normal}}
+@media(max-width:480px){.landing-hero .eyebrow{white-space:normal}.landing-hero h1{overflow-wrap:anywhere}.landing-hero .ctas{gap:10px}}
+.landing-hero img{display:block;width:100%;height:auto;max-height:680px;object-fit:cover}
+.landing-copy{max-width:920px}
+.landing-copy .lead{max-width:780px}
+.landing-cards,.landing-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:30px}
+.landing-card{padding:24px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.landing-card h3{margin:0 0 12px}
+.landing-card p:last-child{margin-bottom:0}
+.linked-video a{text-decoration:underline;text-underline-offset:.18em}
+.landing-media figure{margin:0;min-width:0}
+.landing-media figcaption{margin-top:8px;font-size:14px}
+.landing-media img,.landing-media video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1a1717}
+.landing-media video{object-fit:contain}
+.landing-media img[src$='yudashkin.jpg']{object-position:center 25%}
+.landing-media-title,.landing-contact{margin-top:34px}
+.landing-contact a{text-decoration:underline;text-underline-offset:.18em}
+.landing-quote{margin:30px 0;font-style:italic}
+</style></head><body>
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Aldo Coppola — карьера"><img class="mark" src="media/brand/logo.png" alt="" width="44" height="44"><span class="word">ALDO COPPOLA<small>MOSCOW · CAREER</small></span></a>
@@ -394,1012 +404,117 @@ body.draft .tbd{background:rgba(255,196,0,.3);box-shadow:0 0 0 2px rgba(255,196,
       <a href="#shows">Показы</a>
       <a href="#team">Команда</a>
       <a href="#income">Доход</a>
-      <a href="#locations">Салоны</a>
+      <a href="#growth">Развитие</a>
       <a href="#space">Условия</a>
       <a href="#academy">Академия</a>
     </nav>
-    <a class="btn sm" href="#join">Прислать портфолио</a>
+    <a class="btn sm" href="#join">Связаться с нами</a>
   </div>
 </header>
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="grid2">
-      <div>
-        <p class="eyebrow">Как мы работаем · Москва и Подмосковье</p>
-        <h1>Топ-<em>стилист</em><span class="brand">Aldo&nbsp;Coppola</span></h1>
-        <p class="lead">Семь центров красоты в Москве, на Рублёвке и Новой Риге. Здесь работают стилисты, которым важны стабильность и творчество, кто видит своё развитие в работе на показах, глянцевых съёмках и создании образов для селебрити.</p>
-        <div class="ctas">
-          <a class="btn" href="#join">Прислать портфолио</a>
-          <a class="btn ghost" href="#brand">Узнать о бренде</a>
-        </div>
-      </div>
-      <div class="media">
-        <div class="carousel" data-key="hero" data-ratio="4/5"
-          data-hints="Видео: мастер за работой, крупно руки и волосы в движении|Фото: зал салона в вечернем свете|Видео: бэкстейдж показа"></div>
-      </div>
-    </div>
-    <div class="facts">
-      <div><b>с 1965</b><span>итальянская школа и Академия в Милане</span></div>
-      <div><b>7 салонов</b><span>Рублёвка, Новая Рига и центр Москвы</span></div>
-      <div><b>80%</b><span>клиентов сети — постоянные</span></div>
-      <div><b>15–30 тыс ₽</b><span>доход топ-стилиста в день при графике 2/2</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 01 БРЕНД ============ -->
-<section class="sec dark" id="brand">
-  <div class="wrap">
-    <div class="grid2">
-      <div class="rv">
-        <p class="eyebrow">01 · Бренд</p>
-        <h2>Имя, которое <em>работает на&nbsp;вас</em></h2>
-        <p class="lead">Aldo Coppola — итальянский бренд с 1965 года. Сегодня Aldo Coppola — международная сеть салонов, более 100 центров красоты по всему миру: Милан, Монте-Карло, Дубай, Доха, Москва и другие города. В России бренд работает с 1996 года.</p>
-        <p class="lead" style="margin-top:16px">Собственные линии профессиональных средств, запатентованные инструменты и Академия в Милане, через которую проходят мастера разных стран.</p>
-        <p class="lead" style="margin-top:16px">Клиент приходит к нам с доверием и готов платить за премиальный уровень. Принадлежность к такому бренду — это статус, который остаётся с мастером.</p>
-        <ul class="points">
-          <li><div><b>Строка в резюме, которая открывает двери</b><span>Aldo Coppola знают в индустрии, в глянце и в fashion-среде, в России и в Европе.</span></div></li>
-          <li><div><b>Высокий чек держится на репутации бренда</b><span>Вам не нужно доказывать клиенту свою ценность.</span></div></li>
-          <li><div><b>То, чего нет у независимых салонов</b><span>Обучение в Милане, показы, съёмки, собственные инструменты и линии средств бренда.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel" data-key="brand" data-ratio="4/5"
-          data-hints="Фото: фасад и вход салона|Фото: публикации о бренде в глянце|Фото: архив, Aldo Coppola на подиуме"></div>
-      </div>
-    </div>
-
-    <div class="paths rv">
-      <div>
-        <i>Путь первый</i>
-        <b>Мастер в салоне</b>
-        <span>Вы хотите работать в салоне, достойно зарабатывать и быть частью большого бренда. Постоянные клиенты, высокий чек, стабильная компания, где многие коллеги работают 15–20 лет.</span>
-      </div>
-      <div>
-        <i>Путь второй</i>
-        <b>Мастер на подиуме</b>
-        <span>У вас уже всё есть, и теперь интересно другое: показы, обложки, рекламные кампании, проекты, которые пополняют портфолио за пределами салона. В составе бренда это реально.</span>
-      </div>
-    </div>
-    <p class="paths-note rv">Доход не зависит от того, какой путь вы выберете. Бренд поддержит вас.</p>
-
-    <div class="stats rv">
-      <div><b>60+</b><span>лет итальянской школы</span></div>
-      <div><b>с 1996</b><span>в России</span></div>
-      <div><b>7</b><span>салонов в Москве и Подмосковье</span></div>
-      <div><b>40 000</b><span>визитов клиентов за девять месяцев 2026 года</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 02 ТВОРЧЕСТВО ============ -->
-<section class="sec" id="creative">
-  <div class="wrap">
-    <div class="grid2 rev">
-      <div class="rv">
-        <p class="eyebrow">02 · Творчество</p>
-        <h2>Вас не будут <em>переучивать</em> под стандарт</h2>
-        <p class="lead">Опытный мастер приходит со своим почерком, и мы это ценим. В Академии Aldo Coppola есть авторские техники бренда, но мы рады инструментам и техникам других школ и тому, как вы соединяете их с нашими.</p>
-        <ul class="points">
-          <li><div><b>Ваши техники остаются с вами</b><span>Стандарт бренда касается качества и сервиса, а не одинаковых стрижек. Собственные приёмы и опыт других школ здесь к месту.</span></div></li>
-          <li><div><b>Плюс то, чего нет у других</b><span>Запатентованные аксессуары Aldo Coppola, окрашивание натуральными травами Infusion, Shatush, авторские программы ухода. Берёте в работу то, что вам откликается.</span></div></li>
-          <li><div><b>Свобода предлагать образ</b><span>Вы ведёте клиента как стилист, а не исполняете заказ по фотографии.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel story" data-key="creative" data-ratio="9/16"
-          data-hints="Фото: авторская работа мастера|Видео: процесс сложной техники|Фото: трансформация до/после"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 03 ПОКАЗЫ ============ -->
-<section class="sec blush" id="shows">
-  <div class="wrap">
-    <div class="head-row rv">
-      <div>
-        <p class="eyebrow">03 · Показы и съёмки</p>
-        <h2>Подиум, бэкстейдж, <em>обложки</em></h2>
-      </div>
-      <p class="lead">Для мастеров, которые уже многого достигли, именно это ценнее всего.</p>
-    </div>
-    <div class="carousel tri full-bleed rv" data-key="shows" data-ratio="4/5"
-      data-hints="Видео: бэкстейдж показа, команда за работой|Фото: финальный выход моделей|Фото: съёмка для журнала|Фото: обложка с работой мастера"></div>
-    <ul class="points rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;margin-top:48px">
-      <li><div><b>Live-Show в Милане</b><span>Новые тенденции стрижек, укладок и окрашиваний дважды в год на подиумах Милана. Оттуда они расходятся по всему миру.</span></div></li>
-      <li><div><b>Модные дома Италии</b><span>Бренд долгие годы работает с Giorgio Armani, Valentino, Gianfranco Ferré, Missoni, Versace, Fendi, Prada, Roberto Cavalli.</span></div></li>
-      <li><div><b>Показы в России</b><span>Chanel, Chapurin, Alena Akhmadullina, Yanina, YANA.</span></div></li>
-      <li><div><b>Легенды фотографии</b><span>Oliviero Toscani, Fabrizio Ferri, Javier Vallhonrat, Helmut Newton, Horst P. Horst, Hans Feurer, David Bailey, Barry Lategan, Gian Paolo Barbieri.</span></div></li>
-      <li><div><b>Мировой глянец</b><span>Работы мастеров бренда публикуют Vogue Italia, Elle, Marie Claire, Amica, Grazia.</span></div></li>
-      <li><div><b>Глянец в России</b><span>Forbes, «РБК Стиль», The Symbol, The Blueprint, «Москвичка» и другие издания.</span></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ 04 ЛИЧНЫЙ БРЕНД ============ -->
-<section class="sec" id="personal">
-  <div class="wrap">
-    <div class="grid2">
-      <div class="rv">
-        <p class="eyebrow">04 · Личный бренд</p>
-        <h2>Сильный мастер — <em>лицо бренда</em></h2>
-        <p class="lead">Мы показываем конкретных людей и их работы: в соцсетях, в Telegram, в медиа и в Академии.</p>
-        <ul class="points">
-          <li><div><b>Профессиональный контент</b><span>Фото- и видеосъёмка ваших работ командой бренда.</span></div></li>
-          <li><div><b>Публикации с отметкой мастера</b><span>Посты, Reels, сторис в аккаунтах сети.</span></div></li>
-          <li><div><b>Эксперт в медиа и на сцене</b><span>Комментарии в глянце, прямые эфиры, мастер-классы на профессиональных выставках.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel story" data-key="personal" data-ratio="9/16"
-          data-hints="Видео: Reels мастера из аккаунта бренда|Фото: пост с отметкой мастера|Видео: интервью мастера|Фото: публикация в журнале"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 05 КЛИЕНТЫ ============ -->
-<section class="sec alt" id="clients">
-  <div class="wrap">
-    <div class="grid2 rev">
-      <div class="rv">
-        <p class="eyebrow">05 · Клиенты</p>
-        <h2>Клиенты, с которыми <em>интересно</em> работать</h2>
-        <p class="lead">Для мастеров у кресла главное — с кем вы работаете каждый день. Наши постоянные клиенты: предприниматели, топ-менеджеры, селебрити, жители Рублёвки и Новой Риги. С такой аудиторией мечтают работать многие специалисты.</p>
-        <div class="stats two">
-          <div><b>5 300+</b><span>клиентов пришли в салоны сети в 2026 году</span></div>
-          <div><b>80%</b><span>из них — постоянные</span></div>
-          <div><b>~30 000 ₽</b><span>средний чек</span></div>
-          <div><b>каждый 4-й</b><span>клиент ходит к нам больше 12 лет</span></div>
-        </div>
-        <p class="src">Данные сети за январь–сентябрь 2026 года.</p>
-        <ul class="points">
-          <li><div><b>Запись, которую не нужно добывать</b><span>Сильная база постоянных клиентов и администраторы, которые распределяют новых клиентов с учётом вашей специализации.</span></div></li>
-          <li><div><b>Свои клиенты — по желанию</b><span>Приводить базу не нужно. Если ваши клиенты захотят прийти к вам, создадим для них особые условия, в том числе обсудим цены.</span></div></li>
-          <li><div><b>Деликатность как стандарт</b><span>Многие клиенты публичны. Конфиденциальность для нас базовое правило.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel" data-key="clients" data-ratio="4/5"
-          data-hints="Фото: клиентка в VIP-кабинете (с согласия)|Видео: до/после сложного окрашивания|Фото: отзывы клиентов|Фото: известный клиент салона (с разрешения)"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 06 КОМАНДА ============ -->
-<section class="sec" id="team">
-  <div class="wrap">
-    <div class="grid2">
-      <div class="rv">
-        <p class="eyebrow">06 · Команда</p>
-        <h2>Работать <em>с&nbsp;равными</em></h2>
-        <p class="lead">У нас работают самые сильные мастера: одни выросли в компании, другие пришли извне. Уровень у всех высокий, и попасть в команду равных — само по себе важно.</p>
-        <ul class="points">
-          <li><div><b>Итальянские арт-директора в Москве</b><span>Джампаоло Марини (ТЦ BoscoVesna), Альберто Санвидо (Жуковка), Джузеппе Кастальди (ТЦ Времена года), Робертино Роди («Юнимолл»), Франческо Монтана — арт-директор Академии в Москве. Они задают стандарт качества и ведут обучение.</span></div></li>
-          <li><div><b>Обмен техниками</b><span>Стилисты, вернувшиеся из Милана, сами учат коллег новым коллекциям. Здесь растут вместе.</span></div></li>
-          <li><div><b>Такой же уровень в соседних услугах</b><span>Мастеров маникюра и ухода мы отбираем так же строго. Клиент доверяет салону целиком, и вам не будет неловко за работу коллеги.</span></div></li>
-          <li><div><b>Работа над образом в связке</b><span>В салонах есть эстетическая и врачебная косметология. Стилист и врач-косметолог работают с клиентом вместе: сегодня клиенты приходят за образом целиком, а не за отдельной услугой.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel" data-key="team" data-ratio="4/5"
-          data-hints="Фото: общий портрет команды|Видео: арт-директор у кресла с мастером|Фото: внутренний семинар в Академии|Фото: команда за кулисами показа"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07 ДОХОД ============ -->
-<section class="sec alt" id="income">
-  <div class="wrap">
-    <div class="grid2 top">
-      <div class="rv">
-        <p class="eyebrow">07 · Доход</p>
-        <h2>У кресла или на подиуме — <em>доход одинаково высокий</em></h2>
-        <p class="lead">Мы не делим мастеров на «творческих» и «рабочих». Топ-стилисты сети при графике 2/2 зарабатывают</p>
-        <div class="big-num">15–30<small>тыс ₽ / день</small></div>
-        <p class="muted" style="margin:0;font-size:15px">При графике 2/2 это около 15 смен в месяц.</p>
-        <ul class="points">
-          <li><div><b>Высокий чек и разумная запись</b><span>Не конвейер, а сложные услуги для постоянных клиентов. Средний чек 30 000 ₽.</span></div></li>
-          <li><div><b>Стабильность</b><span>Бренд работает в России с 1996 года, и многие мастера с нами 15–20 лет.</span></div></li>
-          <li><div><b>Каждый рубль видно</b><span>Услуги и начисления видны в системе в тот же день.</span></div></li>
-          <li><div><b>Выплаты точно в срок</b><span>Дважды в месяц, официально.</span></div></li>
-        </ul>
-        <p class="src">Средние чеки: данные сети за январь–сентябрь 2026 года.</p>
-      </div>
-      <div class="media rv">
-        <div class="calc" id="calc" style="margin-top:0">
-          <h3>Посчитайте свой день</h3>
-          <p class="muted" style="margin:0;font-size:14.5px">Ориентир для топ-категории при графике 2/2. Точную модель обсудим на встрече.</p>
-          <div class="row"><label for="c-check">Средний чек клиента <output id="o-check"></output></label><input id="c-check" type="range" min="5000" max="40000" step="500" value="12000"></div>
-          <div class="row"><label for="c-guests">Клиентов за смену <output id="o-guests"></output></label><input id="c-guests" type="range" min="1" max="6" step="1" value="3"></div>
-          <div class="row"><label for="c-days">Смен в месяц <output id="o-days"></output></label><input id="c-days" type="range" min="10" max="16" step="1" value="15"></div>
-          <div class="res">
-            <div><b id="r-day">—</b><span>в день</span></div>
-            <div><b id="r-month">—</b><span>в месяц</span></div>
-          </div>
-          <p class="note"><span>Расчёт по ставке <span id="r-pct"></span>% от стоимости услуг.</span> Итог зависит от категории мастера и набора услуг.</p>
-        </div>
-        <div class="carousel" style="margin-top:28px" data-key="income" data-ratio="4/5"
-          data-hints="Видео: топ-стилист рассказывает, сколько зарабатывает и за счёт чего|Фото: мастер с клиенткой, сложное окрашивание"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 08 ГРАФИК ============ -->
-<section class="sec dark" id="schedule">
-  <div class="wrap">
-    <div class="grid2 rv">
-      <div>
-        <p class="eyebrow">08 · График 2/2</p>
-        <h2>Такой доход — <em>именно при графике 2/2</em></h2>
-      </div>
-      <div>
-        <p class="quote">Пять смен в месяц под запись — это не тот максимум, который вы можете получить.</p>
-        <p class="lead" style="margin-top:20px">Поэтому мы зовём мастеров в график 2/2, а не «выходить под запись». Это осознанное решение, и оно работает на ваш доход.</p>
-      </div>
-    </div>
-    <div class="reasons rv">
-      <div><i>i</i><b>Запись заполняется заранее</b><span>Постоянные клиенты знают ваши дни и записываются на недели вперёд. Вместо дыр в расписании у вас полная загрузка.</span></div>
-      <div><i>ii</i><b>Предсказуемый доход</b><span>Стабильные смены дают стабильные деньги. Месяц не зависит от того, совпали ли вы с клиентом.</span></div>
-      <div><i>iii</i><b>Команда работает под вас</b><span>Администраторы планируют день вокруг вашей записи. При «плавающем» графике так не получится.</span></div>
-      <div><i>iv</i><b>Доверие премиум-клиента</b><span>80% наших клиентов постоянные. Они ценят надёжность: их мастер на месте, когда они рассчитывают.</span></div>
-      <div><i>v</i><b>Два дня отдыха после двух смен</b><span>Не нужно стоять у кресла без перерыва неделями. Жизнь, отпуск и личные проекты можно планировать.</span></div>
-      <div><i>vi</i><b>Время на рост учтено</b><span>Обучение в Академии и показы встроены в график.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 09 САЛОНЫ ============ -->
-<section class="sec" id="locations">
-  <div class="wrap">
-    <div class="head-row rv">
-      <div>
-        <p class="eyebrow">09 · Салоны</p>
-        <h2>Семь адресов там, <em>где живут</em> ваши клиенты</h2>
-      </div>
-      <p class="lead">Рублёвка, Новая Рига и центр Москвы. Интерьеры салонов Aldo Coppola создавались вместе с всемирно известными дизайнерами, среди них Филипп Старк и Карим Рашид. Посмотрите салоны один за другим и выберите тот, что подходит вам.</p>
-    </div>
-
-  </div>
-  <div class="wrap">
-    <h3 class="zone-title rv">Загородные салоны <span>Рублёвка и Новая Рига</span></h3>
-    <div class="why-mo rv" style="margin:0 0 56px">
-      <div><b>Клиенты рядом с домом приходят чаще</b><span>Жители загородных посёлков привыкли к премиальному сервису без поездок в центр. Визиты регулярнее, услуги длиннее.</span></div>
-      <div><b>Приватность для публичных клиентов</b><span>VIP-кабинет есть в каждом салоне. Клиенты, которым важна тишина и закрытость, выбирают загородные салоны.</span></div>
-      <div><b>Дорога против потока</b><span>Утром из Москвы, вечером в Москву, когда основной поток машин едет навстречу. Тишина, воздух, парковка у входа.</span></div>
-    </div>
-
-    <article class="salon rv">
-      <div class="shots" data-key="salon-barvikha" data-hints="Фото: зал салона в Барвихе|Фото: рабочее место мастера|Фото: VIP-кабинет"></div>
-      <div class="salon-txt">
-        <div class="kicker">Рублёвка</div>
-        <h3>Барвиха Luxury Village</h3>
-        <p>Опорный салон бренда. Закрытые посёлки Рублёво-Успенского шоссе и самая состоятельная аудитория региона.</p>
-        <small>Рублёво-Успенское шоссе, 114</small>
-      </div>
-    </article>
-    <article class="salon rev rv">
-      <div class="shots" data-key="salon-zhukovka" data-hints="Фото: зал салона в Жуковке|Фото: рабочее место мастера|Фото: вход и парковка"></div>
-      <div class="salon-txt">
-        <div class="kicker">Рублёвка</div>
-        <h3>Жуковка</h3>
-        <p>Арт-директор салона — Альберто Санвидо. Постоянные клиенты из соседних посёлков.</p>
-        <small>Рублёво-Успенское шоссе, 204</small>
-      </div>
-    </article>
-    <article class="salon rv">
-      <div class="shots" data-key="salon-unimall" data-hints="Фото: зал салона в «Юнимолле»|Фото: рабочее место мастера|Фото: зона ожидания"></div>
-      <div class="salon-txt">
-        <div class="kicker">Новая Рига</div>
-        <h3>ТК «Юнимолл»</h3>
-        <p>Арт-директор салона — Робертино Роди. Новорижское направление: коттеджные посёлки и семьи, которые выбирают сервис рядом с домом.</p>
-        <small>Новорижское шоссе, 6 км от МКАД, 1 этаж</small>
-      </div>
-    </article>
-
-    <h3 class="zone-title rv" style="margin-top:88px">Салоны в Москве <span>Кутузовский и центр</span></h3>
-
-    <article class="salon rv">
-      <div class="shots" data-key="salon-vremena" data-hints="Фото: салон в ТЦ Времена года|Фото: рабочее место мастера|Фото: колор-бар"></div>
-      <div class="salon-txt">
-        <div class="kicker">Кутузовский</div>
-        <h3>ТЦ Времена года</h3>
-        <p>Арт-директор салона — Джузеппе Кастальди. Один из самых статусных торговых адресов Москвы.</p>
-        <small>Кутузовский проспект, 48, 3 этаж</small>
-      </div>
-    </article>
-    <article class="salon rev rv">
-      <div class="shots" data-key="salon-lotte" data-hints="Фото: салон в Лотте Отель|Фото: рабочее место мастера|Фото: VIP-кабинет"></div>
-      <div class="salon-txt">
-        <div class="kicker">Центр</div>
-        <h3>Лотте Отель</h3>
-        <p>Постояльцы пятизвёздочного отеля и жители Арбата, Хамовников, Пресни.</p>
-        <small>Новинский бульвар, 8/2, −1 этаж</small>
-      </div>
-    </article>
-    <article class="salon rv">
-      <div class="shots" data-key="salon-novinsky" data-hints="Фото: салон в БЦ ВЭБ РФ|Фото: рабочее место мастера|Фото: мойки"></div>
-      <div class="salon-txt">
-        <div class="kicker">Центр</div>
-        <h3>БЦ ВЭБ РФ</h3>
-        <p>Деловой центр города: клиенты, которые ценят точность и время.</p>
-        <small>Новинский бульвар, 31, 2 этаж</small>
-      </div>
-    </article>
-    <article class="salon rev rv">
-      <div class="shots" data-key="salon-vesna" data-hints="Фото: салон в ТЦ BoscoVesna|Фото: рабочее место мастера|Фото: зал"></div>
-      <div class="salon-txt">
-        <div class="kicker">Центр</div>
-        <h3>ТЦ BoscoVesna</h3>
-        <p>Арт-директор салона — Джампаоло Марини. Новый Арбат: центр Москвы и клиенты из соседних районов.</p>
-        <small>Новый Арбат, 19, стр. 1, −1 этаж</small>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ 10 РАБОЧЕЕ МЕСТО ============ -->
-<section class="sec alt" id="space">
-  <div class="wrap">
-    <div class="head-row rv">
-      <div>
-        <p class="eyebrow">10 · Комфорт мастера</p>
-        <h2>Материалы, инструменты, свет. <em>И время на клиента.</em></h2>
-      </div>
-      <p class="lead">Для опытного мастера главное — на чём и в каких условиях он работает. Мы так к этому и относимся.</p>
-    </div>
-    <div class="grid2 top rv">
-      <div>
-        <h3>Материалы люкс-класса</h3>
-        <p class="muted" style="margin:12px 0 0">Собственные линии бренда и топовые профессиональные марки без экономии на граммах. Материалы предоставляет салон.</p>
-        <div class="brands">
-          <span class="own">Infusion Elements</span><span class="own">Natura Magica</span><span class="own">Amo</span><span class="own">Mediterranean Complex</span><span class="own">Oli Essenziali</span><span class="own">Monoi</span>
-          <span>Davines</span><span>Kevin.Murphy</span><span>Wella</span><span>Lebel</span><span>L'Oréal Professionnel</span>
-        </div>
-        <ul class="points">
-          <li><div><b>Привыкли к своим материалам?</b><span>Расскажите об этом на встрече. Мы готовы обсуждать пожелания мастера по материалам и искать решение вместе.</span></div></li>
-          <li><div><b>Инструменты</b><span>Запатентованные аксессуары Aldo Coppola для сложных техник стрижки и окрашивания. Что ещё предоставляет салон, расскажем на встрече.</span></div></li>
-        </ul>
-      </div>
-      <ul class="points" style="margin-top:0">
-        <li><div><b>Свет для колориста</b><span>Освещение, близкое к дневному, с высокой цветопередачей. Оттенок на волосах такой же, как на улице.</span></div></li>
-        <li><div><b>Удобное рабочее место</b><span>У каждого мастера своя зона, не нужно работать локоть к локтю. Вентиляция без запаха химии.</span></div></li>
-        <li><div><b>Разумная запись и высокий чек</b><span>Между клиентами есть паузы. Вы не стоите у кресла весь день подряд: меньше клиентов, но сложнее услуги и выше чек.</span></div></li>
-        <li><div><b>Команда поддержки</b><span>Администраторы ведут запись, напоминания, подтверждения и переносы. Встреча клиента, напитки и гардероб тоже на команде.</span></div></li>
-      </ul>
-    </div>
-    <div class="carousel tri full-bleed rv" style="margin-top:64px" data-key="space" data-ratio="4/5"
-      data-hints="Видео: свет у рабочего места, цвет без искажений|Фото: рабочее место мастера|Фото: инструменты мастера|Фото: колор-бар|Фото: мойки"></div>
-  </div>
-</section>
-
-<!-- ============ 11 КОМФОРТ КЛИЕНТА ============ -->
-<section class="sec" id="guests">
-  <div class="wrap">
-    <div class="grid2">
-      <div class="rv">
-        <p class="eyebrow">11 · Комфорт клиента</p>
-        <h2>Клиенты готовы к полному сервису, <em>значит, вам доступны</em> сложные услуги</h2>
-        <p class="lead">Чем комфортнее клиенту, тем легче он соглашается на долгую трансформацию, а не на быстрое тонирование. Это напрямую отражается в вашем чеке.</p>
-        <ul class="points">
-          <li><div><b>Параллельный сервис</b><span>Aldo Coppola первыми в России предложили параллельное обслуживание. Пока вы работаете с волосами, клиенту делают маникюр, педикюр, SPA-уход или косметологию. Клиент экономит время и охотно выбирает длинные услуги.</span></div></li>
-          <li><div><b>Парковка</b><span>Клиенту не нужно искать место и следить за временем.</span></div></li>
-          <li><div><b>VIP-кабинет в каждом салоне</b><span>Приватная работа для публичных клиентов и для тех, кто ценит тишину.</span></div></li>
-          <li><div><b>Еда и напитки по заказу</b><span>Обед, кофе, чай, вода. Клиент может провести у вас полдня без дискомфорта.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel story" data-key="guests" data-ratio="9/16"
-          data-hints="Фото: VIP-кабинет|Фото: зона ожидания|Видео: сервировка обеда для клиента"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 12 РАЗВИТИЕ: МИЛАН ============ -->
-<section class="sec alt" id="growth">
-  <div class="wrap">
-    <div class="grid2">
-      <div class="rv">
-        <p class="eyebrow">12 · Профессиональное развитие</p>
-        <h2>От подиума Милана <em>к&nbsp;вашему креслу</em> в&nbsp;Москве</h2>
-        <p class="lead">Мы развиваем всех мастеров, а не только тех, кто идёт на показы. Стилисты Aldo Coppola Россия первыми видят новые коллекции бренда в Милане и привозят их в Москву раньше рынка.</p>
-        <ul class="points">
-          <li><div><b>Шоу новых коллекций в Милане</b><span>Презентация трендов на сцене миланского театра, образы на моделях вживую.</span></div></li>
-          <li><div><b>Обучение у итальянских мастеров</b><span><span>Стефано Лоренци и команда Миланской Академии</span> показывают тренды, а Николо Барбини, разработчик рецептур косметики Aldo Coppola, рассказывает о средствах бренда.</span></div></li>
-          <li><div><b>Технологические книги и look cards</b><span>Каждый стилист возвращается с технологией новой коллекции в руках.</span></div></li>
-        </ul>
-      </div>
-      <div class="media rv">
-        <div class="carousel" data-key="growth" data-ratio="4/5"
-          data-hints="Видео: шоу новой коллекции в Милане|Фото: главный вход Академии в Милане|Фото: наши стилисты на отработке в Милане|Фото: технологические книги и арт-буки"></div>
-      </div>
-    </div>
-    <div class="route rv">
-      <div><b>Шоу в Милане</b><span>Итальянские арт-директора показывают новую коллекцию стрижек и укладок.</span></div>
-      <div><b>Отработка в Академии</b><span>Наши стилисты отрабатывают техники в Миланской Академии с look cards у каждого места.</span></div>
-      <div><b>Москва</b><span>Вернувшиеся стилисты и арт-директора учат коллег в московской Академии на болванках и живых моделях.</span></div>
-      <div><b>Ваши клиенты</b><span>Новые техники появляются в салонах раньше, чем у конкурентов.</span></div>
-    </div>
-    <div class="track-steps rv">
-      <div><b>Топ-стилист</b><span>Сильная запись, сложные услуги, поездки в Милан</span></div>
-      <div><b>Арт-стилист</b><span>Ведущий мастер салона, наставник для команды</span></div>
-      <div><b>Арт-директор</b><span>Стиль и качество салона или направления</span></div>
-      <div><b>Педагог Академии</b><span>Своя программа и своё имя в обучении сети</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 13 ИСТОРИИ УСПЕХА ============ -->
-<section class="sec" id="stories">
-  <div class="wrap">
-    <div class="head-row rv">
-      <div>
-        <p class="eyebrow">13 · Истории</p>
-        <h2>Они пришли <em>уже звёздами</em></h2>
-      </div>
-      <p class="lead">Мастера, которые пришли в Aldo Coppola с именем и опытом, и мастера, которые работают у нас много лет. Нажмите на видео, чтобы посмотреть интервью со звуком.</p>
-    </div>
-    <div class="carousel story stories-iv rv" data-key="stories" data-ratio="9/16"
-      data-hints="Видео-интервью: топ-стилист|Видео-интервью: топ-визажист"></div>
-    <div class="stories rv">
-      <article class="story">
-        <div class="who"><div class="av">А</div><div><b>Анна К.</b><span>Топ-стилист · ТЦ Времена года · с 2022</span></div></div>
-        <blockquote>«Перешла из частной студии. Через три месяца моя запись была заполнена на две недели вперёд, а доход вырос».</blockquote>
-        <div class="path">Путь: мастер в салоне</div>
-      </article>
-      <article class="story">
-        <div class="who"><div class="av">М</div><div><b>Марина С.</b><span>Колорист · Жуковка · с 2008</span></div></div>
-        <blockquote>«Работаю здесь больше пятнадцати лет. Мои клиенты ходят ко мне годами, и меня всё устраивает».</blockquote>
-        <div class="path">Путь: мастер в салоне</div>
-      </article>
-      <article class="story">
-        <div class="who"><div class="av">Д</div><div><b>Дмитрий Л.</b><span>Топ-стилист · с 2019</span></div></div>
-        <blockquote>«Пришёл с именем, а здесь получил показы, съёмки и поездки в Милан».</blockquote>
-        <div class="path">Путь: мастер на подиуме</div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 14 ИСТОРИЯ БРЕНДА ============ -->
-<section class="sec blush" id="history">
-  <div class="wrap">
-    <div class="grid2 top">
-      <div class="rv">
-        <p class="eyebrow">14 · О бренде</p>
-        <h2>Aldo&nbsp;Coppola. <em>Милан, подиумы, школа.</em></h2>
-        <p class="lead">История бренда — это история итальянского мастера, который вывел причёску на подиум и сделал её частью высокой моды. Работа стилиста здесь — часть fashion-индустрии, а не просто услуга.</p>
-        <p class="lead">Сегодня Aldo Coppola — международная сеть салонов, собственные линии профессиональных средств, запатентованные инструменты и Академия в Милане, через которую проходят мастера разных стран: Милан, Монте-Карло, Дубай, Доха, Москва и другие города. В России бренд работает с 1996 года.</p>
-      </div>
-      <div class="media rv">
-        <div class="carousel" data-key="history" data-ratio="4/5"
-          data-hints="Фото: архив, Aldo Coppola за работой|Фото: салон в Милане|Видео: имиджевый фильм бренда|Фото: линии средств Aldo Coppola"></div>
-      </div>
-    </div>
-    <div class="timeline rv">
-      <div><i>1965</i><div><b>Начало итальянской школы</b><span>В Милане рождается школа Aldo Coppola: техника, вкус и связь с миром моды.</span></div></div>
-      <div><i>Подиум</i><div><b>Причёска как часть высокой моды</b><span>Giorgio Armani, Valentino, Versace, Prada, Fendi и другие модные дома. Съёмки с Helmut Newton, Oliviero Toscani, David Bailey, публикации в Vogue Italia и Elle.</span></div></div>
-      <div><i>1996</i><div><b>Aldo Coppola в России</b><span>Первый салон в Москве, затем развитие сети в центре, на Рублёвке и Новой Риге.</span></div></div>
-      <div><i>Сегодня</i><div><b>7 салонов и Академия</b><span>Салоны в Москве и Подмосковье, обучение в Милане и Москве, команда, которая работает на fashion-проектах.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 15 АКАДЕМИЯ ============ -->
-<section class="sec alt" id="academy">
-  <div class="wrap">
-    <div class="grid2 rev top">
-      <div class="rv">
-        <p class="eyebrow">15 · Accademia Aldo Coppola</p>
-        <h2>Ваш путь к вершинам <em>парикмахерского искусства</em></h2>
-        <p class="lead">Международная школа, где философия естественной красоты встречается с передовыми технологиями. Для топ-стилиста это два пути сразу: учиться у лучших и самому стать тем, у кого учатся.</p>
-        <div class="pillars">
-          <div><b>Авторские техники</b><span>Итальянские техники стрижки и окрашивания, которые дополняют ваш собственный опыт.</span></div>
-          <div><b>Мировой опыт</b><span>Наставничество ведущих арт-директоров, участников fashion-показов Милана.</span></div>
-          <div><b>Инновации</b><span>Доступ к эксклюзивным аксессуарам и инструментам, не имеющим аналогов на рынке.</span></div>
-          <div><b>Карьера</b><span>Диплом международного образца и возможность стать частью команды мирового бренда.</span></div>
-        </div>
-        <p class="motto">«Мы не просто учим стричь — мы формируем творческий почерк артиста в люкс-сегменте».</p>
-        <p class="muted" style="margin-top:24px;font-size:15px">Академия: <a href="mailto:school@aldocoppola.ru">school@aldocoppola.ru</a> · +7 495 445-00-21</p>
-      </div>
-      <div class="media rv">
-        <div class="carousel story" data-key="academy" data-ratio="9/16"
-          data-hints="Видео: педагог показывает технику|Фото: выпускники с дипломами"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ОТКЛИК ============ -->
-<section class="sec join" id="join">
-  <div class="wrap">
-    <div class="grid2 top">
-      <div class="rv">
-        <p class="eyebrow">Знакомство</p>
-        <h2>Пришлите <em>свои работы</em></h2>
-        <p class="lead">Без анкет на десять страниц. Оставьте контакт и ссылку на портфолио. Арт-директор обязательно увидит ваши работы до того, как мы дадим обратную связь.</p>
-        <h3 style="margin-top:44px;font-size:26px">Как проходит знакомство</h3>
-        <ol class="steps">
-          <li><div><b>Контакт и портфолио</b><span>Имя, телефон или Telegram и ссылка на работы. Этого достаточно.</span></div></li>
-          <li><div><b>Ваши работы смотрит арт-директор</b><span>До финальной обратной связи портфолио обязательно увидит арт-директор.</span></div></li>
-          <li><div><b>Встреча в салоне</b><span>Покажем рабочее место, материалы и инструменты, познакомим с командой. По желанию — работа на модели.</span></div></li>
-          <li><div><b>Предложение</b><span>Модель дохода при графике 2/2, салон и план обучения.</span></div></li>
-        </ol>
-        <h3 style="margin-top:44px;font-size:26px">Кого мы ищем</h3>
-        <ul class="req">
-          <li>Опыт работы стилистом от 5 лет, из них не менее 2 лет в премиум-сегменте</li>
-          <li>Сильное портфолио: стрижки, колористика, укладки</li>
-          <li>Своя постоянная аудитория будет плюсом, но не обязательна</li>
-          <li>Сервисное мышление и умение вести клиента как стилист</li>
-          <li>Готовность работать по графику 2/2 в команде</li>
-        </ul>
-        <div class="secret">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-          <span><b style="color:var(--on-night)">Конфиденциально.</b> Ваш текущий работодатель не узнает о разговоре. Первая встреча ни к чему не обязывает.</span>
-        </div>
-      </div>
-      <div class="rv">
-        <form class="form" id="form" novalidate>
-          <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="two">
-            <div class="field"><label for="f-phone">Телефон или Telegram</label><input id="f-phone" name="contact" required></div>
-            <div class="field"><label for="f-exp">Опыт</label>
-              <select id="f-exp" name="experience"><option>5–7 лет</option><option>8–12 лет</option><option>Более 12 лет</option><option>Менее 5 лет</option></select></div>
-          </div>
-          <div class="field"><label for="f-port">Портфолио (Instagram, сайт, ссылка)</label><input id="f-port" name="portfolio" placeholder="@username"></div>
-          <div class="two">
-            <div class="field"><label for="f-spec">Специализация</label>
-              <select id="f-spec" name="spec"><option>Стилист-универсал</option><option>Колорист</option><option>Стрижки</option><option>Укладки и образы</option></select></div>
-            <div class="field"><label for="f-loc">Удобный салон</label>
-              <select id="f-loc" name="location"><option>Рассмотрю любой</option><option>Барвиха</option><option>Жуковка</option><option>Юнимолл</option><option>ТЦ Времена года</option><option>Лотте Отель</option><option>БЦ ВЭБ РФ</option><option>ТЦ BoscoVesna</option></select></div>
-          </div>
-          <div class="field"><label for="f-path">Что вам ближе</label>
-            <select id="f-path" name="path"><option>Работа у кресла</option><option>Показы, съёмки, проекты</option><option>И то, и другое</option></select></div>
-          <div class="field"><label for="f-msg">Что для вас важно в новом месте</label><textarea id="f-msg" name="message"></textarea></div>
-          <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
-          <button class="btn" type="submit">Отправить конфиденциально</button>
-        </form>
-        <div class="thanks" id="thanks" role="status">
-          <h3>Спасибо. Мы получили ваши работы.</h3>
-          <p style="color:var(--on-night-muted);margin:12px 0 0">Портфолио увидит арт-директор, после этого мы вернёмся к вам с обратной связью удобным для вас способом.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="sec" id="faq">
-  <div class="wrap">
-    <div class="grid2 top">
-      <div class="rv">
-        <p class="eyebrow">Вопросы</p>
-        <h2>То, о чём <em>обычно спрашивают</em></h2>
-      </div>
-      <div class="faq rv">
-        <details><summary>Нужно ли приводить свою клиентскую базу?</summary><p>Нет. У салонов сильная база постоянных клиентов: 80% возвращаются. Если ваши клиенты захотят прийти к вам, мы будем рады и создадим для них особые условия — в том числе готовы обсуждать цены для ваших клиентов.</p></details>
-        <details><summary>Меня будут переучивать под стандарт бренда?</summary><p>Нет. В Академии есть авторские техники Aldo Coppola, но мы рады инструментам и техникам других школ и тому, как вы соединяете их с нашими.</p></details>
-        <details><summary>Почему график 2/2, а не работа под запись?</summary><p>Именно при графике 2/2 доход топ-стилиста выходит на 15–30 тыс ₽ в день стабильно: постоянные клиенты знают ваши дни и записываются заранее. Несколько смен в месяц под запись не дают того же результата.</p></details>
-        <details><summary>Можно ли работать на своих материалах?</summary><p>Расскажите о своих пожеланиях на встрече. Мы готовы обсуждать материалы и искать решение вместе.</p></details>
-        <details><summary>Как часто выплаты и как считается доход?</summary><p>Выплаты дважды в месяц, официально. Начисления по каждой услуге видны в системе в тот же день.</p></details>
-        <details><summary>Можно ли выбрать салон?</summary><p>Да. Обсудим, где вам удобнее и где ваш стиль работы найдёт больше клиентов. Переход между салонами сети тоже возможен.</p></details>
-        <details><summary>Как попасть на обучение в Милан?</summary><p>Поездки в Миланскую Академию — часть развития топ-стилистов. Расскажем о ближайших программах на встрече.</p></details>
-      </div>
-    </div>
-  </div>
-</section>
-
+<main>
+<section class="hero landing-hero" id="top"><div class="wrap"><div class="grid2"><div><p class="eyebrow">ЧТО ВАЖНО ЗНАТЬ О РАБОТЕ ТОП-СТИЛИСТОВ В ALDO COPPOLA</p><h1>Пространство для стилистов, которые создают тренды, а не просто следуют им.</h1><p class="landing-subtitle">Центры красоты, где ваш талант масштабируется, ценится и высоко оплачивается.</p><p class="lead">7 знаковых центров красоты в Москве, на Рублёвке и Новой Риге. Мы ждём топ-стилистов, которым тесно в рамках обычного салона — тех, кому важна уверенность в завтрашнем дне, но при этом необходим воздух для творчества. Здесь вы непрерывно растёте в профессии и искусстве: работаете за кулисами модных показов, создаёте образы для глянцевых съёмок и селебрити среди людей, которые горят своим делом так же, как и вы.</p><div class="ctas"><a class="btn" href="#join">Связаться с нами</a><a class="btn ghost" href="#brand">Узнать о бренде</a></div></div><img src="media/brand/press-1.jpg" alt="Aldo Coppola" fetchpriority="high"></div></div></section>
+<section class="sec " id="facts"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ЦИФРЫ И ФАКТЫ</p>
+<h2>Масштаб и репутация, проверенные десятилетиями</h2>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Мировая история стиля с 1965 года</h3><p>Всё началось в 1965 году в сердце мировой моды — Милане. Именно тогда была основана итальянская Академия Aldo Coppola, ставшая колыбелью революционных техник стрижки и окрашивания, по которым сегодня работает весь мир.</p></article><article class="landing-card"><h3>7 уникальных центров красоты: Москва, Рублёвка, Новая Рига</h3><p>Мы представлены в самых престижных локациях столицы и Подмосковья. Каждый центр Aldo Coppola спроектирован как эстетичное пространство высокого сервиса и комфорта, куда приходят за безупречным образом.</p></article><article class="landing-card"><h3>80% клиентов сети возвращаются к нам снова и снова уже более 30 лет</h3><p>Мы сформировали лояльное комьюнити гостей, которые влюблены в философию Aldo Coppola. Вам не придётся искать клиентов с нуля — сильный бренд и безупречная репутация сами притягивают свою аудиторию.</p></article><article class="landing-card"><h3>От 15 000 до 30 000 ₽ — средний доход топ-стилиста в смену</h3><p>Прозрачная система мотивации и комфортный график 2/2. Вы стабильно зарабатываете на уровне лидеров индустрии, сохраняя время на личную жизнь, вдохновение, съёмки и модные показы.</p></article></div>
+</div></section>
+<section class="sec dark" id="brand"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">БРЕНД</p>
+<h2>Aldo Coppola: имя, которое работает на вас</h2>
+<p class="lead">Легенда итальянской индустрии красоты с 1965 года и один из самых узнаваемых брендов в мире высокой моды. Принадлежность к этой команде — знак качества и профессиональный статус, который остаётся с мастером навсегда.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Мировой масштаб</h3><p>Более 100 центров красоты в главных точках притяжения мировой элиты: Милан, Монте-Карло, Дубай, Доха, Москва и крупнейшие города России.</p></article><article class="landing-card"><h3>30 лет лидерства в России</h3><p>Мы задаём стандарты премиального сервиса на российском рынке с 1996 года — за плечами десятилетия безупречной репутации и выстроенных процессов.</p></article><article class="landing-card"><h3>Симбиоз итальянской школы и актуальных трендов</h3><p>В основе нашей философии — фундаментальная Академия в Милане, собственные линии средств и запатентованные инструменты. Но мы не стоим на месте: на базе нашей Академии в Москве мы не только передаём итальянские техники, но и сами непрерывно учимся, приглашая самых интересных, современных и модных преподавателей индустрии. Так рождается живой микс классического наследия и свежих тенденций.</p></article><article class="landing-card"><h3>Доверие клиентов</h3><p>Клиент приходит в Aldo Coppola с изначальным доверием к уровню мастерства и готов достойно платить за премиальный результат.</p></article><article class="landing-card"><h3>Строка в резюме, которая открывает любые двери</h3><p>Имя Aldo Coppola — знак высшего профессионализма и качества в индустрии, глянце и fashion-среде России и Европы. Опыт работы в нашей команде моментально повышает вашу ценность и авторитет на рынке.</p></article><article class="landing-card"><h3>В этой команде вам не придётся доказывать свою ценность</h3><p>Принадлежность к Aldo Coppola сама подтверждает ваш статус топ-стилиста. Высокий чек опирается на полувековую репутацию бренда, а клиент изначально приходит с доверием к уровню вашей работы.</p></article><article class="landing-card"><h3>Масштаб возможностей, недоступный независимым салонам</h3><p>Вы получаете доступ к ресурсам мирового дома красоты: обучению у истоков бренда в Милане, участию в громких модных показах и глянцевых проектах, а также работе с уникальными продуктами и инструментами, созданными стилистами для стилистов. Это среда, в которой невозможно остановиться в росте.</p></article></div>
+<div class="landing-media"><article class="landing-card linked-video"><h3>История бренда Aldo Coppola</h3><a href="https://disk.yandex.ru/i/ge5ioCykkCwOTQ" target="_blank" rel="noopener">Смотреть на Яндекс Диске <span aria-hidden="true">↗</span></a></article><article class="landing-card linked-video"><h3>О компании Aldo Coppola</h3><a href="https://disk.yandex.ru/i/jDkjDUr42-OCNQ" target="_blank" rel="noopener">Смотреть на Яндекс Диске <span aria-hidden="true">↗</span></a></article></div>
+</div></section>
+<section class="sec " id="growth"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">РАЗВИТИЕ В КОМПАНИИ</p>
+<h2>Два пути развития в компании</h2>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Профессионал у кресла: искусство красоты в гармонии с собой и командой</h3><p>Быть топ-стилистом не обязательно значит жить на показах и съёмках. Если ваша стихия — глубокая, ювелирная работа в зале, вдумчивый подход к каждому клиенту и синергия с сильной командой, мы создадим для этого идеальные условия. Высокий средний чек, доверие постоянных клиентов и стабильная среда, где ценят верность профессии: многие наши мастера остаются с нами на 15–20 лет.</p></article><article class="landing-card"><h3>Профессионал у кресла и на подиуме: искусство на пике модной индустрии</h3><p>Когда стабильность уже достигнута, на первый план выходят творческие амбиции. Бэкстейдж крупнейших показов, съёмки для глянцевых изданий и масштабные фэшн-кампании — в команде Aldo Coppola всё это становится частью вашей реальности в гармонии с работой в центре красоты. Создавайте тренды на мировом уровне и пополняйте портфолио проектами, которыми по-настоящему гордитесь.</p></article></div>
+</div></section>
+<section class="sec " id="creative"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ТВОРЧЕСТВО</p>
+<h2>Ваша индивидуальность — главная ценность. Мы не ломаем индивидуальный стиль работы, а обогащаем его</h2>
+<p class="lead">Опытный мастер приходит в Aldo Coppola со своим уникальным видением и индивидуальным стилем работы — и мы глубоко это ценим. Вас не будут переучивать под единый шаблон. В нашей Академии собраны легендарные авторские техники бренда, но мы искренне открыты инструментам и подходам других школ. Нам интересно, как ваш опыт соединяется с итальянским наследием, рождая новые образы и решения.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Ваши авторские техники — ваша сила</h3><p>Единый стандарт бренда действует в культуре сервиса, но у кресла вы остаётесь художником со своим индивидуальным стилем работы. Наработанные годами приёмы и техники других школ органично дополняют философию Aldo Coppola.</p></article><article class="landing-card"><h3>Уникальная палитра инструментов для профессионалов</h3><p>К вашему опыту добавляются эксклюзивные технологии бренда Aldo Coppola: запатентованные инструменты, натуральное окрашивание травами Infusion, фирменный шатуш и авторские программы ухода. Вы свободно комбинируете их со своими приёмами и техниками, используете то, что близко именно вам.</p></article><article class="landing-card"><h3>Свобода предлагать образ</h3><p>Вы ведёте клиента как стилист и арт-директор его внешности, а не просто повторяете референс с фотографии. В Aldo Coppola клиенты приходят за вашим экспертным взглядом — чтобы вместе найти решение, которое раскроет их природную красоту.</p></article></div>
+<div class="landing-media"><figure><video controls playsinline preload="none" aria-label="Работа стилиста Aldo Coppola" src="media/landing/team-local-1.mp4" poster="media/landing/team-local-1.jpg"></video><figcaption>Работа стилиста Aldo Coppola</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Стилист Aldo Coppola за работой" src="media/landing/team-local-2.mp4" poster="media/landing/team-local-2.jpg"></video><figcaption>Стилист Aldo Coppola за работой</figcaption></figure></div>
+</div></section>
+<section class="sec alt" id="academy"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ACCADEMIA ALDO COPPOLA</p>
+<h2>Ваш путь к вершинам парикмахерского искусства — и новая роль наставника</h2>
+<p class="lead">Международная школа, где философия естественной красоты встречается с передовыми технологиями. Для опытного топ-стилиста наша Академия открывает сразу два горизонта: непрерывно учиться у сильнейших и самому стать тем, у кого учатся.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Авторские техники</h3><p>Итальянские техники стрижки и окрашивания, которые деликатно дополняют ваш индивидуальный стиль работы, не ломая индивидуальность.</p></article><article class="landing-card"><h3>Мировой опыт</h3><p>Наставничество ведущих арт-директоров, создающих образы для главных fashion-показов Милана.</p></article><article class="landing-card"><h3>Преподавание и собственный курс в Академии</h3><p>Если вы чувствуете в себе потенциал наставника, мы поможем упаковать вашу экспертизу в авторскую программу, выступать на сцене и обучать мастеров сети под собственным именем.</p></article><article class="landing-card"><h3>Сильное обучение за счёт бренда вместо огромных личных трат</h3><p>Сегодня качественное повышение квалификации у топовых внешних преподавателей стоит десятки и сотни тысяч рублей. В Aldo Coppola вы получаете доступ к знаниям уровня мировых школ без трат из личного бюджета — компания сама приглашает звёзд индустрии в Москву (среди них Константин Кочегов, Виола Пяк и приглашённые мастера из Италии).</p></article></div>
+<blockquote class="landing-quote">«Мы не просто учим стричь — мы формируем творческий почерк артиста в люкс-сегменте».</blockquote>
+<p class="landing-contact">Академия · <a href="mailto:school@aldocoppola.ru">school@aldocoppola.ru</a> · <a href="tel:+74954450021">+7 495 445-00-21</a></p>
+<div class="landing-media"><figure><video controls playsinline preload="none" aria-label="Константин Кочегов о работе с Aldo Coppola" src="media/landing/kochegov.mp4" poster="media/landing/kochegov.jpg"></video><figcaption>Константин Кочегов о работе с Aldo Coppola</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Тренинг Виолы Пяк" src="media/landing/pyak.mp4" poster="media/landing/pyak.jpg"></video><figcaption>Тренинг Виолы Пяк</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Тренинг для визажистов" src="media/landing/makeup.mp4" poster="media/landing/makeup.jpg"></video><figcaption>Тренинг для визажистов</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Энрико Фиккаро в Москве" src="media/landing/ficcaro.mp4" poster="media/landing/ficcaro.jpg"></video><figcaption>Энрико Фиккаро в Москве</figcaption></figure></div><div class="landing-media"><img src="media/landing/kochegov-1.jpg" alt="Тренинг Константина Кочегова" loading="lazy" decoding="async"><img src="media/landing/kochegov-2.jpg" alt="Тренинг Константина Кочегова" loading="lazy" decoding="async"><img src="media/landing/kochegov-3.jpg" alt="Тренинг Константина Кочегова" loading="lazy" decoding="async"></div><p class="landing-contact"><a href="https://disk.yandex.ru/d/3r1VRMx_ufIzQA" target="_blank" rel="noopener">Все фото с тренинга Константина Кочегова</a></p><div class="landing-media"><img src="media/landing/trends-1.jpg" alt="Тренинг «Новые тенденции»" loading="lazy" decoding="async"><img src="media/landing/trends-2.jpg" alt="Тренинг «Новые тенденции»" loading="lazy" decoding="async"><img src="media/landing/trends-3.jpg" alt="Тренинг «Новые тенденции»" loading="lazy" decoding="async"></div><p class="landing-contact"><a href="https://disk.yandex.ru/d/tOjqNrgjEJ3fTQ" target="_blank" rel="noopener">Все фото с тренинга «Новые тенденции»</a></p>
+</div></section>
+<section class="sec blush" id="shows"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ПОДИУМ. БЭКСТЕЙДЖ. ОБЛОЖКИ</p>
+<h2>Показы, съёмки и проекты высшего уровня</h2>
+<p class="lead">Для мастеров, которые уже многого достигли, именно это становится главным источником вдохновения: живая энергия бэкстейджа, подиумные образы и обложки ведущих изданий.</p>
+</div>
+<div class="landing-media"><figure><img src="media/landing/yudashkin.jpg" alt="Команда Aldo Coppola на бэкстейдже" loading="lazy" decoding="async"><figcaption>Бэкстейдж коллаборации команды Aldo Coppola с Домом моды Валентина Юдашкина</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Aldo Coppola for YANA · Показ и бэкстейдж" src="media/shows/yana-show-1.mp4" poster="media/shows/yana-show-1.jpg"></video><figcaption>Aldo Coppola for YANA · Показ и бэкстейдж</figcaption></figure></div>
+<div class="landing-cards"><article class="landing-card"><h3>Легендарные live-шоу на подиумах Милана</h3><p>Два раза в год команда бренда представляет в Милане главные тренды сезона — от форм стрижек до нюансов цвета, которые затем подхватывает вся индустрия. Это живое искусство и мощный заряд вдохновения из самого сердца мировой моды.</p></article><article class="landing-card"><h3>Многолетняя история с легендами высокой моды</h3><p>Giorgio Armani, Valentino, Gianfranco Ferré, Missoni, Versace, Fendi, Prada, Roberto Cavalli — стилисты бренда из сезона в сезон работают на показах культовых итальянских домов. Это уникальная школа скорости, вкуса и работы с главными дизайнерами планеты.</p></article><article class="landing-card"><h3>Модные события на подиумах России</h3><p>Чтобы оказаться в эпицентре большой моды, не обязательно уезжать из Москвы. Наши мастера создают бэкстейдж-образы для исторических показов уровня Chanel и работают рука об руку с главными российскими кутюрье: Дом моды Валентина Юдашкина, Чапурин, Алёна Ахмадуллина, Янина, Яна Расковалова.</p></article><article class="landing-card"><h3>В объективе великих фотографов мира</h3><p>Оливьеро Тоскани, Хельмут Ньютон, Дэвид Бейли, Хорст П. Хорст, Фабрицио Ферри, Джан Паоло Барбьери, Хавьер Вальонрат и Барри Латеган — бренд десятилетиями создаёт визуальные шедевры вместе с легендами, сформировавшими язык современного глянца.</p></article><article class="landing-card"><h3>Мировой глянец</h3><p>Работы мастеров бренда публикуют ведущие международные издания — Vogue Italia, Elle, Marie Claire, Amica и Grazia, задавая ориентиры стиля для миллионов читателей.</p></article><article class="landing-card"><h3>Глянец и медиа в России</h3><p>Образы наших стилистов регулярно появляются в знаковых съёмках для Forbes, РБК Стиль, Vogue, The Blueprint, «Москвички» и других ведущих изданий, формирующих современную эстетику и светскую повестку страны.</p></article></div>
+</div></section>
+<section class="sec " id="personal"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ЛИЧНЫЙ БРЕНД</p>
+<h2>Сильный мастер — лицо бренда. Мы развиваем ваше имя вместе с вами</h2>
+<p class="lead">В Aldo Coppola вы не растворяетесь за громкой вывеской — мы делаем ставку на индивидуальность каждого профессионала. Подсвечиваем конкретных мастеров и их авторские работы в социальных сетях, Telegram-каналах, профильных медиа и проектах нашей Академии. Сильный бренд становится трамплином для вашей личной известности и авторитета в индустрии.</p>
+</div>
+<div class="landing-media"><img src="media/landing/local-1.jpg" alt="Образ Aldo Coppola" loading="lazy" decoding="async"><img src="media/landing/local-2.jpg" alt="Образ Aldo Coppola" loading="lazy" decoding="async"><img src="media/landing/local-3.jpg" alt="Образ Aldo Coppola" loading="lazy" decoding="async"><img src="media/landing/local-4.jpg" alt="Образ Aldo Coppola" loading="lazy" decoding="async"><img src="media/landing/local-5.jpg" alt="Образ Aldo Coppola" loading="lazy" decoding="async"><img src="media/landing/local-6.jpg" alt="Образ Aldo Coppola" loading="lazy" decoding="async"></div>
+</div></section>
+<section class="sec alt" id="clients"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">КЛИЕНТЫ</p>
+<h2>Аудитория, с которой интересно работать и расти</h2>
+<p class="lead">Для мастера у кресла качество каждого дня определяет окружение. В Aldo Coppola вы работаете с людьми, которые формируют деловую, культурную и светскую повестку страны — это взыскательная, образованная и благодарная аудитория.</p>
+</div>
+<div class="facts"><div><b>5 300+</b><span>новых клиентов выбрали центры красоты Aldo Coppola в 2026 году</span></div><div><b>80%</b><span>постоянных клиентов сети, которые возвращаются к нам из года в год</span></div><div><b>30 000 ₽</b><span>средний чек в центрах красоты бренда</span></div><div><b>Каждый 4-й</b><span>клиент остаётся с нами более 12 лет</span></div></div>
+<div class="landing-cards"><article class="landing-card"><h3>Клиенты приходят к вам</h3><p>В Aldo Coppola вы занимаетесь только искусством и работой у кресла. Мощная лояльная база бренда и опытные администраторы сами формируют вашу запись, тонко подбирая клиентов именно под ваш профиль и экспертизу.</p></article><article class="landing-card"><h3>Ваши постоянные клиенты могут перейти вместе с вами — на особых условиях</h3><p>Приводить свою базу не обязательно, но если ваши преданные клиенты захотят продолжить обслуживание у вас в Aldo Coppola, мы встретим их с особым вниманием и индивидуально обсудим для них комфортные условия и привилегии.</p></article><article class="landing-card"><h3>Деликатность как базовый стандарт</h3><p>Многие наши клиенты — известные и публичные люди, для которых приватность стоит на первом месте. Конфиденциальность и безупречный такт — естественная часть профессиональной этики каждого мастера и администратора сети.</p></article></div>
+<div class="landing-media"><img src="media/landing/local-7.jpg" alt="Окрашивание и укладка Aldo Coppola" loading="lazy" decoding="async"><img src="media/landing/local-8.jpg" alt="Окрашивание и укладка Aldo Coppola" loading="lazy" decoding="async"></div>
+</div></section>
+<section class="sec " id="team"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">КОМАНДА</p>
+<h2>Работать с равными: среда сильных профессионалов</h2>
+<p class="lead">Опытному мастеру важно чувствовать вокруг себя людей своего масштаба и вкуса. В Aldo Coppola собраны сильнейшие специалисты индустрии — одни выросли внутри бренда, другие пришли уже состоявшимися звёздами со стороны. Здесь высокую планку держат все, не только стилисты. Попасть в такое окружение — само по себе профессиональное признание и точка ежедневного вдохновения.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Итальянские арт-директора в Москве</h3><p>Носители философии Aldo Coppola работают с вами бок о бок каждый день: Джампаоло Марини (ТЦ «Весна»), Альберто Санвидо (Жуковка), Джузеппе Кастальди («Времена Года»), Роберто Роди («Юнимолл») и Франческо Монтани — арт-директор Академии в Москве. Они задают высший стандарт качества, курируют творческие проекты и лично ведут обучение команды.</p></article><article class="landing-card"><h3>Обмен техниками</h3><p>Стилисты, вернувшиеся со стажировок и показов в Милане, сразу привозят свежие тренды в Москву и открыто делятся с коллегами актуальными приёмами сезона. В нашей команде не прячут профессиональные секреты — здесь вдохновляют друг друга и растут вместе.</p></article><article class="landing-card"><h3>Безупречный уровень в каждом направлении</h3><p>Мы предъявляем одинаково строгие требования ко всем специалистам центра — от мастеров маникюра до управляющих. Клиент доверяет Aldo Coppola целиком, а вы всегда уверены в результате коллег и гордитесь общим уровнем сервиса.</p></article><article class="landing-card"><h3>Целостный образ в тандеме с врачами-косметологами</h3><p>Наши пространства объединяют парикмахерское искусство, эстетическую и врачебную косметологию. Стилист и врач работают с клиентом в единой связке: современный клиент ждёт комплексного преображения, и в Aldo Coppola у вас есть все ресурсы, чтобы создавать образ целиком.</p></article></div>
+<h3 class="landing-media-title" id="stories">Истории мастеров</h3><div class="landing-media"><figure><video controls playsinline preload="none" aria-label="Евгений · Лотте" src="media/landing/evgeny.mp4" poster="media/landing/evgeny.jpg"></video><figcaption>Евгений · Лотте</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Иван · Времена года" src="media/landing/ivan.mp4" poster="media/landing/ivan.jpg"></video><figcaption>Иван · Времена года</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Полина · Новинский" src="media/landing/polina.mp4" poster="media/landing/polina.jpg"></video><figcaption>Полина · Новинский</figcaption></figure></div><div class="landing-media"><figure><video controls playsinline preload="none" aria-label="Корпоратив Aldo Coppola" src="media/landing/party.mp4" poster="media/landing/party.jpg"></video><figcaption>Корпоратив Aldo Coppola</figcaption></figure><figure><video controls playsinline preload="none" aria-label="Команда Aldo Coppola на презентации Oro" src="media/landing/team-event.mp4" poster="media/landing/team-event.jpg"></video><figcaption>Команда Aldo Coppola на презентации Oro</figcaption></figure></div>
+</div></section>
+<section class="sec alt" id="income"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ДОХОД</p>
+<h2>У кресла или на подиуме — доход одинаково высокий</h2>
+<p class="lead">В Aldo Coppola не нужно выбирать между творческой реализацией на подиуме и высоким заработком в салоне: оба направления одинаково ценятся компанией. При сбалансированном графике 2/2 (около 15 смен в месяц) доход топ-стилиста составляет от 15 000 до 30 000 ₽ в день.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Высокий чек и разумная запись</h3><p>В Aldo Coppola зарабатывают не за счёт бесконечного потока, а благодаря высокому уровню мастерства. Вы выполняете сложные окрашивания, стрижки и авторские ритуалы ухода для постоянных клиентов в сбалансированном темпе без спешки. Средний чек — 30 000 ₽.</p></article><article class="landing-card"><h3>Стабильность и уверенность в завтрашнем дне</h3><p>Aldo Coppola работает в России с 1996 года — за плечами бренда три десятилетия безупречной репутации и устойчивого развития. Лучшее подтверждение надёжности компании — люди: многие стилисты строят здесь карьеру по 15–20 лет.</p></article><article class="landing-card"><h3>Абсолютная прозрачность начислений</h3><p>Никаких закрытых формул и неожиданных корректировок. Информация обо всех оказанных услугах и вашем вознаграждении фиксируется в системе день в день — каждый рубль прозрачен и понятен в любой момент.</p></article><article class="landing-card"><h3>Официальные выплаты строго по графику</h3><p>Стабильность в каждой детали: выплаты перечисляются точно в срок дважды в месяц, полностью официально и в соответствии со всеми договорённостями.</p></article></div>
+</div></section>
+<section class="sec dark" id="schedule"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">ГРАФИК 2/2</p>
+<h2>Осознанный ритм, который работает на ваш доход</h2>
+<p class="lead">Переход на стабильный график 2/2 позволяет мастерам выйти на максимальный уровень дохода и сформировать предсказуемый поток клиентов. Работа в системном ритме обеспечивает полную интеграцию в команду салона и исключает нестабильность, характерную для разовых выходов под запись.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Полная загрузка: от предварительной записи до визитов день в день</h3><p>При постоянном графике 2/2 ваше расписание формируется заранее за счёт постоянных клиентов, а свободные окна органично закрываются клиентами центра, которые записываются в течение дня. Вы не теряете ни плановых, ни спонтанных визитов.</p></article><article class="landing-card"><h3>Предсказуемый доход</h3><p>Системный ритм смен формирует ровный и прогнозируемый заработок. Ваш финансовый результат за месяц больше не зависит от того, совпали ли вы по времени с конкретным клиентом или случился ли перенос записи — стабильное присутствие в салоне работает на вас.</p></article><article class="landing-card"><h3>С вами работает команда</h3><p>При чётком графике 2/2 администраторы заранее планируют расписание центра вокруг вашей записи, выстраивая логику дня так, чтобы вам было комфортно работать. При плавающем графике и разовых выходах обеспечить такую синхронизацию невозможно.</p></article></div>
+</div></section>
+<section class="sec alt" id="space"><div class="wrap"><div class="landing-copy">
+<p class="eyebrow">КОМФОРТ МАСТЕРА</p>
+<h2>Пространство, созданное с уважением к вашему мастерству</h2>
+<p class="lead">Для опытного стилиста важна каждая деталь рабочей среды: на каких материалах и инструментах он работает, как поставлен свет и сколько времени заложено на клиента. В Aldo Coppola мы относимся к комфорту мастера как к базе высокого искусства — создавая условия, в которых ничто не отвлекает от творчества и результата.</p>
+</div>
+<div class="landing-cards"><article class="landing-card"><h3>Всё лучшее для вашего искусства — за счёт салона</h3><p>В вашем распоряжении — культовые продукты бренда Aldo Coppola и топовые люксовые линии индустрии. Мы не ограничиваем мастеров: все расходные материалы и косметику предоставляет компания, давая вам полную свободу в работе.</p></article><article class="landing-card"><h3>Привыкли к своим материалам? Расскажите об этом на встрече</h3><p>Мы готовы обсудить ваши пожелания по продуктам, познакомить с линиями Aldo Coppola и вместе посмотреть подходящие альтернативы для комфортной работы.</p></article><article class="landing-card"><h3>Инструменты и аксессуары бренда</h3><p>Запатентованные аксессуары Aldo Coppola для сложных техник стрижки и окрашивания, созданные для максимальной точности и удобства в работе. Что ещё предоставляет салон — расскажем на встрече.</p></article><article class="landing-card"><h3>Удобное рабочее место</h3><p>У каждого мастера своя продуманная зона с достаточным личным пространством — без тесноты и суеты.</p></article><article class="landing-card"><h3>Разумная запись и высокий чек</h3><p>Мы планируем расписание так, чтобы между клиентами оставалась пауза для отдыха и подготовки — вам не приходится стоять у кресла весь день подряд. Вместо бесконечного потока — сложные услуги, глубокая работа с образом и достойный чек.</p></article></div>
+</div></section>
+<section class="sec join" id="join"><div class="wrap"><div class="landing-copy">
+<h2>Готовы познакомиться и оставить контакты?</h2>
+<p class="lead">Оставьте контакты для конфиденциального разговора с представителем бренда за чашкой кофе в одном из наших центров красоты.</p>
+</div>
+<div class="ctas"><a class="btn" href="mailto:school@aldocoppola.ru?subject=Aldo%20Coppola%20%E2%80%94%20%D1%82%D0%BE%D0%BF-%D1%81%D1%82%D0%B8%D0%BB%D0%B8%D1%81%D1%82">Связаться с нами</a></div><p class="landing-contact">Академия и контакты · <a href="mailto:school@aldocoppola.ru">school@aldocoppola.ru</a> · <a href="tel:+74954450021">+7 495 445-00-21</a></p>
+</div></section>
+</main>
 <footer>
   <div class="wrap">
     <span>© Aldo Coppola Moscow · Карьера · <a href="https://aldocoppola.ru">aldocoppola.ru</a></span>
     <span>Топ-стилист · Москва и Московская область</span>
   </div>
 </footer>
-
-<a class="btn m-cta" id="mcta" href="#join">Прислать портфолио</a>
-<button class="draft-toggle" id="draftToggle" type="button">Пометки: вкл</button>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр медиа">
-  <button class="x" id="lbx" aria-label="Закрыть">×</button>
-  <button class="lp" id="lbp" aria-label="Предыдущее"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="stage" id="lbs"></div>
-  <button class="ln" id="lbn" aria-label="Следующее"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="lcap" id="lbc"></div>
-</div>
-
-<script>
-/* ================================================================
-   НАСТРОЙКИ
-   ================================================================ */
-const CONFIG = {
-  draft: false,         // true — пометки «уточнить» и заглушки-подсказки; false — для публикации
-  percent: 45,          // ставка для калькулятора дохода, %
-  formEndpoint: ''      // URL обработчика формы (CRM, Telegram-бот, Google Apps Script и т.п.)
-};
-
-/* ================================================================
-   МЕДИА ДЛЯ КАРУСЕЛЕЙ
-   Фото:  { src: 'media/space/01.jpg', caption: 'Подпись' }
-   Видео: { video: 'media/space/01.mp4', poster: 'media/space/01.jpg', caption: 'Подпись' }
-   ================================================================ */
-const MEDIA = {
-  hero: [
-    { video: 'media/brand/press-1.mp4', poster: 'media/brand/press-1.jpg', caption: 'Пресс-кампания Aldo Coppola 2026' }
-  ],
-  income: [
-    { src: 'media/income/stylists-with-client.jpg', caption: 'Стилисты Aldo Coppola с клиенткой' },
-    { src: 'media/income/stylist-client.jpg', caption: 'Укладка после окрашивания' },
-    { src: 'media/income/color-application.jpg', caption: 'Сложное окрашивание' },
-    { src: 'media/income/blow-dry.jpg', caption: 'Финальная укладка' }
-  ],
-  brand: [
-    { video: 'media/brand/press-2.mp4', poster: 'media/brand/press-2.jpg', caption: 'Пресс-кампания Aldo Coppola 2026' }
-  ],
-  clients: [
-    { src: 'media/clients/before.jpg', caption: 'До' },
-    { src: 'media/clients/after.jpg', caption: 'После: работа мастера Aldo Coppola' },
-    { src: 'media/clients/look-1.jpg', caption: 'Образ клиентки после визита' },
-    { src: 'media/clients/look-2.jpg', caption: 'Образ клиентки после визита' },
-    { src: 'media/clients/look-3.jpg', caption: 'Образ клиентки после визита' },
-    { src: 'media/clients/result-1.jpg', caption: 'Результат окрашивания и укладки' },
-    { src: 'media/clients/result-2.jpg', caption: 'Результат окрашивания' }
-  ],
-  team: [
-    { src: 'media/income/stylists-with-client.jpg', caption: 'Два стилиста работают с одной клиенткой' },
-    { src: 'media/team/cosmetologist.jpg', caption: 'Врач-косметолог Aldo Coppola' },
-    { src: 'media/team/team-moscow.jpg', caption: 'Команда Aldo Coppola' },
-    { src: 'media/team/team-salon.jpg', caption: 'Команда салона' },
-    { src: 'media/team/master-at-work.jpg', caption: 'Мастер за работой' },
-    { video: 'media/team/training-novinsky.mp4', poster: 'media/team/training-novinsky.jpg', caption: 'Обучение окрашиванию с арт-директором в салоне в БЦ ВЭБ РФ' }
-  ],
-  // Салоны: по 3 фото на салон (1-е — крупное). Ключи — data-key у блоков .shots
-  'salon-barvikha': [
-    { src: 'media/salons/barvikha-photo-1.jpg', caption: 'Барвиха: зал' },
-    { src: 'media/salons/barvikha-photo-2.jpg', caption: 'Барвиха Luxury Village' },
-    { src: 'media/salons/barvikha-photo-3.jpg', caption: 'Ресепшн' }
-  ],
-  'salon-zhukovka': [
-    { src: 'media/salons/zhukovka-1.jpg', caption: 'Жуковка: зал' },
-    { src: 'media/salons/zhukovka-2.jpg', caption: 'Вход в салон' },
-    { src: 'media/salons/zhukovka-3.jpg', caption: 'Лаунж и кафе для клиентов' }
-  ],
-  'salon-unimall': [
-    { src: 'media/salons/unimall-1.jpg', caption: '«Юнимолл»: ресепшн' },
-    { src: 'media/salons/unimall-2.jpg', caption: 'Зал' },
-    { src: 'media/salons/unimall-3.jpg', caption: 'Мойки' }
-  ],
-  'salon-vremena': [
-    { src: 'media/salons/vremena-photo-1.jpg', caption: 'ТЦ Времена года: зал' },
-    { src: 'media/salons/vremena-photo-2.jpg', caption: 'Вход в салон' },
-    { src: 'media/salons/vremena-photo-3.jpg', caption: 'Рабочие места мастеров' }
-  ],
-  'salon-lotte': [
-    { src: 'media/salons/lotte-1.jpg', caption: 'Лотте Отель: зал' },
-    { src: 'media/salons/lotte-2.jpg', caption: 'Вход в салон' },
-    { src: 'media/salons/lotte-3.jpg', caption: 'Рабочее место мастера' }
-  ],
-  'salon-novinsky': [
-    { src: 'media/salons/novinsky-photo-1.jpg', caption: 'БЦ ВЭБ РФ: зал' },
-    { src: 'media/salons/novinsky-photo-2.jpg', caption: 'Ресепшн' },
-    { src: 'media/salons/novinsky-photo-3.jpg', caption: 'Рабочее место мастера' }
-  ],
-  'salon-vesna': [
-    { src: 'media/salons/vesna-1.jpg', caption: 'ТЦ BoscoVesna: ресепшн' },
-    { src: 'media/salons/vesna-2.jpg', caption: 'Зал' },
-    { src: 'media/salons/vesna-3.jpg', caption: 'Рабочее место мастера' }
-  ],
-  space: [
-    { src: 'media/space/infusion-elements.jpg', caption: 'Infusion Elements: окрашивание на травах' },
-    { src: 'media/space/infusion-mix.jpg', caption: 'Подготовка смеси Infusion' },
-    { src: 'media/space/brand-shelf.jpg', caption: 'Собственные линии Aldo Coppola' },
-    { src: 'media/space/shatush.jpg', caption: 'Линия Shatush' },
-    { src: 'media/space/workplace-vremena.jpg', caption: 'Рабочие места, ТЦ Времена года' },
-    { src: 'media/space/workplace-zhukovka.jpg', caption: 'Зал, Жуковка' },
-    { src: 'media/space/workplace-unimall.jpg', caption: 'Рабочее место, «Юнимолл»' },
-    { src: 'media/space/wash-novinsky.jpg', caption: 'Мойка, БЦ ВЭБ РФ' },
-    { src: 'media/space/wash-barvikha.jpg', caption: 'Мойки, Барвиха' },
-    { src: 'media/space/hair-care.jpg', caption: 'Авторские программы ухода Aldo Coppola' }
-  ],
-  guests: [
-    { src: 'media/guests/parallel-service.jpg', caption: 'Параллельный сервис' },
-    { src: 'media/guests/cafe-zhukovka.jpg', caption: 'Кафе для клиентов, Жуковка' },
-    { src: 'media/guests/lounge-barvikha.jpg', caption: 'Зона ожидания, Барвиха' },
-    { src: 'media/guests/treat-novinsky.jpg', caption: 'Угощение для клиентов, БЦ ВЭБ РФ' },
-    { src: 'media/guests/vip-vremena.jpg', caption: 'Кабинет, ТЦ Времена года' }
-  ],
-  creative: [
-    { src: 'media/creative/accessories-studio-1.jpg', caption: 'Работа на авторских аксессуарах' },
-    { src: 'media/creative/accessories-studio-2.jpg', caption: 'Окрашивание на аксессуарах' },
-    { src: 'media/creative/accessories-studio-3.jpg', caption: 'Результат' },
-    { video: 'media/creative/barvikha-art.mp4', poster: 'media/creative/barvikha-art.jpg', caption: 'Арт-съёмка Aldo Coppola, арт-директор Робертино Роди, фото Альберт Плехов' },
-    { src: 'media/creative/barvikha-art-work.jpg', caption: 'Арт-съёмка Aldo Coppola' },
-    { video: 'media/creative/prime-park.mp4', poster: 'media/creative/prime-park.jpg', caption: 'Арт-съёмка Aldo Coppola в Prime Park' },
-    { video: 'media/creative/accessories-cut-vremena.mp4', poster: 'media/creative/accessories-cut-vremena.jpg', caption: 'Стрижка на аксессуарах, ТЦ Времена года' },
-    { video: 'media/creative/accessories-color-barvikha.mp4', poster: 'media/creative/accessories-color-barvikha.jpg', caption: 'Окрашивание на аксессуарах, Барвиха' },
-    { src: 'media/creative/accessories-vremena.jpg', caption: 'Авторские аксессуары Aldo Coppola' },
-    { src: 'media/creative/accessories-cover.jpg', caption: 'Работа на авторских аксессуарах' },
-    { src: 'media/creative/accessories-1.jpg', caption: 'Запатентованная система инструментов' },
-    { src: 'media/creative/accessories-2.jpg' },
-    { src: 'media/creative/accessories-3.jpg' },
-    { src: 'media/creative/accessories-4.jpg' },
-    { src: 'media/creative/accessories-5.jpg' },
-    { src: 'media/creative/herbal-cover.jpg', caption: 'Окрашивание натуральными травами' }
-  ],
-  shows: [
-    { src: 'media/shows/runway-logo.jpg', caption: 'Показ Aldo Coppola' },
-    { src: 'media/shows/backstage-makeup.jpg', caption: 'Бэкстейдж: макияж и укладка' },
-    { video: 'media/shows/yana-show-1.mp4', poster: 'media/shows/yana-show-1.jpg', caption: 'Aldo Coppola for YANA: показ и бэкстейдж' },
-    { video: 'media/shows/yana-show-2.mp4', poster: 'media/shows/yana-show-2.jpg', caption: 'Aldo Coppola for YANA: второй показ' },
-    { src: 'media/shows/backstage.jpg', caption: 'Live-Show Chill Couture: бэкстейдж' },
-    { src: 'media/shows/runway.jpg', caption: 'Live-Show Chill Couture: выход моделей' },
-    { src: 'media/shows/runway-look.jpg', caption: 'Образ коллекции Chill Couture' },
-    { src: 'media/history/covers-vogue.jpg', caption: 'Работы мастеров бренда в Vogue' },
-    { video: 'media/shows/ref.mp4', poster: 'media/shows/ref.jpg', caption: '(REF) × Aldo Coppola: образы для спикеров и участников' },
-    { video: 'media/brand/press-3.mp4', poster: 'media/brand/press-3.jpg', caption: 'Пресс-кампания Aldo Coppola 2026' },
-    { video: 'media/brand/press-1.mp4', poster: 'media/brand/press-1.jpg' },
-    { video: 'media/brand/press-2.mp4', poster: 'media/brand/press-2.jpg' }
-  ],
-  personal: [
-    { src: 'media/personal/post-stylist-credit.jpg', caption: 'Публикация в аккаунте бренда с отметкой стилиста' }
-  ],
-  schedule: [],
-  growth: [
-    { video: 'media/growth/milan-show.mp4', poster: 'media/growth/milan-show.jpg', caption: 'Live-Show новых коллекций в Милане' },
-    { src: 'media/growth/teatro-lirico-hall.jpg', caption: 'Teatro Lirico, Милан' },
-    { src: 'media/growth/teatro-lirico-show.jpg', caption: 'Accademia Aldo Coppola Live в Teatro Lirico' },
-    { src: 'media/growth/live-show-stage.jpg', caption: 'На сцене Live-Show Chill Couture' },
-    { video: 'media/growth/chill-couture-1.mp4', poster: 'media/growth/chill-couture-1.jpg', caption: 'Стрижка из шоу Chill Couture' },
-    { src: 'media/growth/live-show-cut.jpg', caption: 'Арт-директора бренда за работой' },
-    { src: 'media/growth/chill-couture-look-1.jpg', caption: 'Коллекция Chill Couture' },
-    { src: 'media/growth/chill-couture-look-2.jpg', caption: 'Коллекция Chill Couture' },
-    { src: 'media/growth/live-show-runway.jpg', caption: 'Финальный выход' },
-    { src: 'media/growth/teatro-lirico-final.jpg', caption: 'Финал шоу в Teatro Lirico' }
-  ],
-  stories: [
-    { video: 'media/stories/gennadiy.mp4', poster: 'media/stories/gennadiy.jpg', caption: 'Геннадий · топ-стилист' },
-    { video: 'media/stories/rafael.mp4', poster: 'media/stories/rafael.jpg', caption: 'Рафаэль · топ-визажист' }
-  ],
-  history: [
-    { src: 'media/history/archive-1.jpg', caption: 'Архив Aldo Coppola' },
-    { src: 'media/history/archive-2.jpg', caption: 'Архив Aldo Coppola' },
-    { src: 'media/history/archive-3.jpg', caption: 'Архив Aldo Coppola' },
-    { src: 'media/history/archive-4.jpg', caption: 'Архив Aldo Coppola' },
-    { video: 'media/history/about-1996.mp4', poster: 'media/history/about-1996.jpg', caption: 'Маэстро Альдо Коппола. В России с 1996 года' },
-    { src: 'media/history/cruise-1.jpg', caption: 'Коллекция Cruise 2026' },
-    { src: 'media/history/cruise-2.jpg', caption: 'Коллекция Cruise 2026' },
-    { src: 'media/history/cruise-3.jpg', caption: 'Коллекция Cruise 2026' },
-    { src: 'media/history/cruise-4.jpg', caption: 'Коллекция Cruise 2026' }
-  ],
-  academy: [
-    { video: 'media/academy/academy-film.mp4', poster: 'media/academy/academy-film.jpg', caption: 'Работа на аксессуарах Aldo Coppola' },
-    { src: 'media/academy/academy-cover.jpg', caption: 'Академия Aldo Coppola' },
-    { src: 'media/academy/academy-space.jpg', caption: 'Пространство Академии' },
-    { src: 'media/academy/academy-program.jpg', caption: 'Чему учат в Академии' }
-  ]
-};
-
-/* ---------------------------------------------------------------- */
-const ICON_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>';
-const ICON_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>';
-const ICON_PHOTO = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="12" width="38" height="28" rx="2"/><circle cx="24" cy="26" r="8"/><path d="M17 12l3-5h8l3 5"/></svg>';
-const ICON_VIDEO = '<svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="24" cy="24" r="19"/><path d="M20 16l12 8-12 8z"/></svg>';
-const TONES = [['#ECEAE7','#D9D6D2'],['#E7E5E2','#D1CDC8'],['#F0EEEC','#DEDBD7'],['#E4E1DD','#CBC6C0'],['#EDEBE8','#D6D2CD']];
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function hintsFor(el){
-  return (el.dataset.hints || '').split('|').filter(Boolean).map(h => {
-    const m = h.match(/^([^:]+):\s*(.*)$/);
-    const kind = m ? m[1].trim() : 'Фото';
-    const hint = (m ? m[2] : h).trim();
-    return { placeholder: true, kind, hint: hint.charAt(0).toUpperCase() + hint.slice(1) };
-  });
-}
-function itemsFor(el){
-  const list = MEDIA[el.dataset.key] || [];
-  if (!list.length) return hintsFor(el);
-  return CONFIG.draft ? list.concat(hintsFor(el)) : list;
-}
-
-function slideHTML(it, i, n){
-  if (it.placeholder){
-    const [a,b] = TONES[i % TONES.length];
-    const isVid = /видео/i.test(it.kind);
-    return `<div class="slide" data-i="${i}" style="background:linear-gradient(160deg,${a},${b})">
-      <div class="ph"><span class="tag">${esc(it.kind)}</span><span class="n">${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span>
-      ${isVid ? ICON_VIDEO : ICON_PHOTO}<span class="hint">${esc(it.hint)}</span></div></div>`;
-  }
-  const cap = it.caption ? `<div class="cap">${esc(it.caption)}</div>` : '';
-  if (it.video){
-    return `<div class="slide" data-i="${i}"><video src="${esc(it.video)}" ${it.poster ? `poster="${esc(it.poster)}"` : ''} muted loop playsinline preload="none"></video><span class="play"></span>${cap}</div>`;
-  }
-  return `<div class="slide" data-i="${i}"><img src="${esc(it.src)}" alt="${esc(it.caption || '')}" loading="lazy">${cap}</div>`;
-}
-
-const videoObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(()=>{}); } else v.pause();
-  });
-}, { threshold: .5 }) : null;
-
-function buildCarousel(el){
-  const items = itemsFor(el);
-  if (el.dataset.ratio) el.style.setProperty('--ratio', el.dataset.ratio);
-  el.innerHTML = `<div class="track">${items.map((it,i)=>slideHTML(it,i,items.length)).join('')}</div>
-    <div class="cnav"><button type="button" class="prev" aria-label="Назад">${ICON_PREV}</button>
-    <span class="count">01 / ${String(items.length).padStart(2,'0')}</span>
-    <button type="button" class="next" aria-label="Вперёд">${ICON_NEXT}</button><span class="bar"><i></i></span></div>`;
-  const track = el.querySelector('.track');
-  const prev = el.querySelector('.prev'), next = el.querySelector('.next');
-  const count = el.querySelector('.count'), bar = el.querySelector('.bar i');
-  const step = () => { const s = track.querySelector('.slide'); return s ? s.getBoundingClientRect().width + 14 : track.clientWidth; };
-  prev.onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
-  next.onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
-  const update = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const idx = Math.min(items.length - 1, Math.round(track.scrollLeft / step()));
-    count.textContent = `${String(idx+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max - 2;
-    const vis = Math.min(1, track.clientWidth / track.scrollWidth);
-    bar.style.width = (vis * 100) + '%';
-    bar.style.left = (max > 0 ? (track.scrollLeft / max) * (1 - vis) * 100 : 0) + '%';
-  };
-  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  window.addEventListener('resize', update);
-  update();
-  track.querySelectorAll('video').forEach(v => videoObserver ? videoObserver.observe(v) : v.play());
-  track.addEventListener('click', e => {
-    const s = e.target.closest('.slide'); if (!s) return;
-    openLightbox(items, +s.dataset.i);
-  });
-}
-
-/* ---------- lightbox ---------- */
-const lb = document.getElementById('lb'), lbs = document.getElementById('lbs'), lbc = document.getElementById('lbc');
-let lbItems = [], lbIdx = 0, lastFocus = null;
-function renderLB(){
-  const it = lbItems[lbIdx];
-  if (it.placeholder){
-    const [a,b] = TONES[lbIdx % TONES.length];
-    lbs.innerHTML = `<div class="ph-big" style="background:linear-gradient(160deg,${a},${b})"><div class="ph"><span class="tag">${esc(it.kind)}</span>${/видео/i.test(it.kind)?ICON_VIDEO:ICON_PHOTO}<span class="hint">${esc(it.hint)}</span></div></div>`;
-    lbc.textContent = 'Заглушка: добавьте файл в MEDIA';
-  } else if (it.video){
-    lbs.innerHTML = `<video src="${esc(it.video)}" ${it.poster ? `poster="${esc(it.poster)}"` : ''} controls autoplay playsinline></video>`;
-    lbc.textContent = it.caption || '';
-  } else {
-    lbs.innerHTML = `<img src="${esc(it.src)}" alt="${esc(it.caption || '')}">`;
-    lbc.textContent = it.caption || '';
-  }
-  document.getElementById('lbp').style.visibility = lbItems.length > 1 ? 'visible' : 'hidden';
-  document.getElementById('lbn').style.visibility = lbItems.length > 1 ? 'visible' : 'hidden';
-}
-function openLightbox(items, i){ lastFocus = document.activeElement; lbItems = items; lbIdx = i; renderLB(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; document.getElementById('lbx').focus(); }
-function closeLightbox(){ lb.classList.remove('on'); lbs.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
-function moveLB(d){ lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; renderLB(); }
-document.getElementById('lbx').onclick = closeLightbox;
-document.getElementById('lbp').onclick = () => moveLB(-1);
-document.getElementById('lbn').onclick = () => moveLB(1);
-lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
-document.addEventListener('keydown', e => {
-  if (!lb.classList.contains('on')) return;
-  if (e.key === 'Escape') closeLightbox();
-  if (e.key === 'ArrowLeft') moveLB(-1);
-  if (e.key === 'ArrowRight') moveLB(1);
-});
-let tx = null;
-lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) moveLB(dx < 0 ? 1 : -1); tx = null; });
-
-document.querySelectorAll('.carousel').forEach(buildCarousel);
-
-/* ---------- салоны: статичная фотосетка без листания ---------- */
-document.querySelectorAll('.shots').forEach(el => {
-  const list = MEDIA[el.dataset.key] || [];
-  const hints = hintsFor(el);
-  const items = [];
-  for (let i = 0; i < 3; i++) items.push(list[i] || hints[i] || hints[0]);
-  el.innerHTML = items.map((it, i) => slideHTML(it, i, 3)).join('');
-  el.querySelectorAll('video').forEach(v => videoObserver ? videoObserver.observe(v) : v.play());
-  el.addEventListener('click', e => { const s = e.target.closest('.slide'); if (s) openLightbox(items, +s.dataset.i); });
-});
-
-/* ---------- calculator ---------- */
-(function(){
-  const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + ' ₽';
-  const c = document.getElementById('c-check'), g = document.getElementById('c-guests'), d = document.getElementById('c-days');
-  document.getElementById('r-pct').textContent = CONFIG.percent;
-  const upd = () => {
-    const day = +c.value * +g.value * CONFIG.percent / 100;
-    document.getElementById('o-check').textContent = fmt(+c.value);
-    document.getElementById('o-guests').textContent = g.value;
-    document.getElementById('o-days').textContent = d.value;
-    document.getElementById('r-day').textContent = fmt(day);
-    document.getElementById('r-month').textContent = fmt(day * +d.value);
-  };
-  [c,g,d].forEach(i => i.addEventListener('input', upd)); upd();
-})();
-
-/* ---------- form ---------- */
-document.getElementById('form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const name = f.querySelector('#f-name'), contact = f.querySelector('#f-phone');
-  let ok = true;
-  [name, contact].forEach(i => { const bad = !i.value.trim(); i.style.borderColor = bad ? '#e5414b' : ''; if (bad) ok = false; });
-  if (!ok) { (name.value.trim() ? contact : name).focus(); return; }
-  if (CONFIG.formEndpoint){
-    try { await fetch(CONFIG.formEndpoint, { method: 'POST', body: new FormData(f) }); } catch (err) { console.warn('Не удалось отправить форму', err); }
-  } else {
-    console.info('Отклик (обработчик формы не подключён):', Object.fromEntries(new FormData(f)));
-  }
-  f.style.display = 'none';
-  document.getElementById('thanks').style.display = 'block';
-});
-
-/* ---------- header, mobile CTA, reveal ---------- */
-const hdr = document.getElementById('hdr'), mcta = document.getElementById('mcta'), join = document.getElementById('join');
-const onScroll = () => {
-  hdr.classList.toggle('solid', scrollY > 40);
-  const jr = join.getBoundingClientRect();
-  mcta.classList.toggle('on', scrollY > innerHeight * .8 && (jr.top > innerHeight || jr.bottom < 0));
-};
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-if ('IntersectionObserver' in window){
-  const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.rv').forEach(el => ro.observe(el));
-} else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-
-/* ---------- видеотур: кнопка «Видеотур» на главном фото салона ---------- */
-(function(){
-  const TOURS = {
-    'salon-barvikha': { file: 'barvikha', title: 'Видеотур: Барвиха Luxury Village' },
-    'salon-zhukovka': { file: 'zhukovka', title: 'Видеотур: Жуковка' },
-    'salon-unimall':  { file: 'unimall',  title: 'Видеотур: ТК «Юнимолл»' },
-    'salon-novinsky': { file: 'novinsky', title: 'Видеотур: БЦ ВЭБ РФ' },
-    'salon-vesna':    { file: 'vesna',    title: 'Видеотур: ТЦ BoscoVesna' }
-  };
-  const src = f => 'media/tour/' + f;
-  const dlg = document.createElement('dialog');
-  dlg.className = 'tour-dlg'; dlg.setAttribute('aria-labelledby', 'tourDlgTitle');
-  dlg.innerHTML = '<div class="td-head"><h2 id="tourDlgTitle">Видеотур</h2><button class="td-close" type="button" aria-label="Закрыть видеотур">×</button></div><video controls playsinline preload="none"></video>';
-  document.body.appendChild(dlg);
-  const tv = dlg.querySelector('video'), tt = dlg.querySelector('h2');
-  const close = () => dlg.close ? dlg.close() : dlg.removeAttribute('open');
-  dlg.querySelector('.td-close').addEventListener('click', close);
-  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
-  dlg.addEventListener('close', () => { tv.pause(); tv.removeAttribute('src'); tv.load(); });
-  document.querySelectorAll('.shots').forEach(el => {
-    const t = TOURS[el.dataset.key], first = el.querySelector('.slide');
-    if (!t || !first) return;
-    first.classList.add('has-tour');
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'tour-btn'; b.setAttribute('aria-haspopup', 'dialog');
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Видеотур';
-    b.addEventListener('click', e => {
-      e.stopPropagation();
-      tt.textContent = t.title;
-      tv.poster = src(t.file + '.jpg'); tv.src = src(t.file + '.mp4');
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-      const p = tv.play(); if (p && p.catch) p.catch(() => {});
-    });
-    first.appendChild(b);
-  });
-})();
-
-/* ---------- draft markers ---------- */
-const dt = document.getElementById('draftToggle');
-const setDraft = on => { document.body.classList.toggle('draft', on); dt.textContent = 'Пометки «уточнить»: ' + (on ? 'вкл' : 'выкл'); };
-if (!CONFIG.draft){ setDraft(false); dt.remove(); } else { setDraft(true); dt.onclick = () => setDraft(!document.body.classList.contains('draft')); }
-</script>
-</body>
-</html>
+</body></html>

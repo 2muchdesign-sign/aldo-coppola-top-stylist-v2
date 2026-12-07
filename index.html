@@ -386,6 +386,7 @@ body.draft .tbd{background:rgba(255,196,0,.3);box-shadow:0 0 0 2px rgba(255,196,
 
 .landing-headline{font-size:clamp(23px,2.7vw,37px);line-height:1.16;margin:24px 0 0;color:var(--ink)}
 .landing-gallery{--per:1;--frame-height:clamp(210px,48vw,480px);margin:30px 0 0;max-width:880px}
+.landing-gallery:has(.cnav):not(#brand .landing-gallery){--frame-height:clamp(315px,72vw,720px)}
 .landing-hero .landing-gallery{--frame-height:min(338px,calc((100vw - 2 * var(--gutter)) * .888889));margin:24px 0 26px}
 .landing-gallery .slide{display:grid;grid-template-rows:var(--frame-height) auto;align-items:center;justify-items:center;margin:0;min-width:0;aspect-ratio:auto;cursor:auto;background:transparent}
 .landing-gallery .gallery-enlarge{display:block;width:100%;height:var(--frame-height);min-height:0;overflow:hidden;background:var(--ivory)}

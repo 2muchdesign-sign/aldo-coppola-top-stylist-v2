@@ -152,3 +152,5 @@ footer { background: var(--paper); border-top: 1px solid var(--line) }
  }
  @media(prefers-reduced-motion:reduce) { .salon-strip-pause, .salon-strip-track [aria-hidden=true] { display:none } }
  @media(max-width:700px){ .landing-hero h1 { font-size:clamp(42px,11vw,61px) } .hero-editorial > .landing-gallery { border:0 } .landing-hero { padding-top:94px } }
+.vesna-story { margin-block: 36px; border-top: 1px solid var(--line); padding-top: 26px }
+.vesna-story > p { max-width: 62ch; color: var(--muted); margin: 12px 0 0 }
